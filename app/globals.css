@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Neomorphism Theme - Production */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 25%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 20%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Neomorphism shadows - refined */
+    --neo-shadow-dark: 0 0 0 1px rgba(0, 0, 0, 0.1),
+                       4px 4px 8px rgba(0, 0, 0, 0.4),
+                       8px 8px 16px rgba(0, 0, 0, 0.2);
+    --neo-shadow-light: -2px -2px 6px rgba(255, 255, 255, 0.02),
+                        -4px -4px 12px rgba(255, 255, 255, 0.03);
+    --neo-shadow-inset: inset 2px 2px 4px rgba(0, 0, 0, 0.3),
+                        inset -2px -2px 4px rgba(255, 255, 255, 0.02);
+    --neo-shadow-pressed: inset 3px 3px 6px rgba(0, 0, 0, 0.4),
+                          inset -1px -1px 3px rgba(255, 255, 255, 0.02);
+
+    /* Glow effects */
+    --glow-primary: 0 0 20px rgba(59, 130, 246, 0.3);
+    --glow-emerald: 0 0 20px rgba(16, 185, 129, 0.3);
+    --glow-amber: 0 0 15px rgba(245, 158, 11, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background:
+      radial-gradient(ellipse at top left, hsl(217 50% 15%) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, hsl(222 50% 8%) 0%, transparent 50%),
+      linear-gradient(180deg, hsl(222 47% 11%) 0%, hsl(222 47% 8%) 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  /* Improved focus styles */
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary) / 0.5);
+  }
+}
+
+/* ============================================
+   NEOMORPHISM UTILITY CLASSES
+   ============================================ */
+
+/* Raised surface - cards, buttons */
+.neo-raised {
+  background: linear-gradient(145deg, hsl(222 47% 15%), hsl(222 47% 12%));
+  box-shadow: var(--neo-shadow-dark), var(--neo-shadow-light);
+}
+
+/* Pressed/inset surface - inputs, active states */
+.neo-inset {
+  background: linear-gradient(145deg, hsl(222 47% 10%), hsl(222 47% 13%));
+  box-shadow: var(--neo-shadow-inset);
+}
+
+/* Interactive raised - hover lifts more */
+.neo-btn {
+  background: linear-gradient(145deg, hsl(222 47% 16%), hsl(222 47% 12%));
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3),
+              -2px -2px 5px rgba(255, 255, 255, 0.02);
+  transition: all 0.2s ease;
+}
+
+.neo-btn:hover {
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.35),
+              -3px -3px 6px rgba(255, 255, 255, 0.03);
+  transform: translateY(-1px);
+}
+
+.neo-btn:active {
+  box-shadow: var(--neo-shadow-pressed);
+  transform: translateY(0);
+}
+
+/* Flat surface with subtle depth */
+.neo-flat {
+  background: hsl(222 47% 13%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2),
+              0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+/* Glowing accent */
+.neo-glow-primary {
+  box-shadow: var(--neo-shadow-dark), var(--glow-primary);
+}
+
+.neo-glow-emerald {
+  box-shadow: var(--neo-shadow-dark), var(--glow-emerald);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(222 47% 10%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(217 33% 28%), hsl(217 33% 22%));
+  border-radius: 4px;
+  border: 2px solid hsl(222 47% 10%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(217 91% 50%), hsl(217 91% 40%));
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes highlight {
+  0% {
+    background-color: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.animate-highlight {
+  animation: highlight 2s ease-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.8);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, select, [role="button"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+/* Hide number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom select styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: 24px !important;
+}
+
+/* Input focus glow */
+input:focus, select:focus, textarea:focus {
+  box-shadow: var(--neo-shadow-inset), var(--glow-primary);
+}
+
+/* ============================================
+   CARDS & CONTAINERS
+   ============================================ */
+
+.card-neo {
+  @apply rounded-xl;
+  background: linear-gradient(145deg, hsl(222 47% 15%), hsl(222 47% 12%));
+  box-shadow:
+    6px 6px 12px rgba(0, 0, 0, 0.3),
+    -4px -4px 10px rgba(255, 255, 255, 0.02),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+.card-neo-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-neo-hover:hover {
+  box-shadow:
+    8px 8px 16px rgba(0, 0, 0, 0.35),
+    -6px -6px 12px rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transform: translateY(-2px);
+}
+
+/* Glass effect for overlays */
+.glass {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================
+   LOG STYLES
+   ============================================ */
+
+.log-success { @apply text-emerald-400; }
+.log-error { @apply text-red-400; }
+.log-warning { @apply text-amber-400; }
+.log-info { @apply text-sky-400; }
+
+.log-panel {
+  @apply rounded-xl overflow-hidden;
+  background: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 6%));
+  box-shadow: var(--neo-shadow-inset);
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+
+.table-row-neo {
+  transition: all 0.15s ease;
+}
+
+.table-row-neo:hover {
+  background: linear-gradient(90deg,
+    rgba(59, 130, 246, 0.05) 0%,
+    rgba(59, 130, 246, 0.02) 100%
+  );
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progress-neo {
+  @apply rounded-full overflow-hidden;
+  background: hsl(222 47% 10%);
+  box-shadow: var(--neo-shadow-inset);
+}
+
+.progress-neo-bar {
+  @apply rounded-full;
+  background: linear-gradient(90deg,
+    hsl(217 91% 50%),
+    hsl(217 91% 60%),
+    hsl(217 91% 50%)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* ============================================
+   RESPONSIVE TYPOGRAPHY
+   ============================================ */
+
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* ============================================
+   TOUCH TARGETS
+   ============================================ */
+
+@media (max-width: 640px) {
+  button:not(.btn-icon),
+  [role="button"]:not(.btn-icon) {
+    min-height: 40px;
+  }
+
+  .btn-icon {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+/* ============================================
+   COLLAPSIBLE ANIMATIONS
+   ============================================ */
+
+.collapsible-content[data-state="open"] {
+  animation: slideDown 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapsible-content[data-state="closed"] {
+  animation: slideUp 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-collapsible-content-height); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { height: var(--radix-collapsible-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+/* ============================================
+   BADGE STYLES
+   ============================================ */
+
+.badge-neo {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  background: linear-gradient(145deg, hsl(222 47% 18%), hsl(222 47% 14%));
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2),
+              -1px -1px 3px rgba(255, 255, 255, 0.02);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state-icon {
+  @apply w-20 h-20 rounded-2xl flex items-center justify-center;
+  background: linear-gradient(145deg, hsl(222 47% 14%), hsl(222 47% 10%));
+  box-shadow: var(--neo-shadow-inset);
+}
